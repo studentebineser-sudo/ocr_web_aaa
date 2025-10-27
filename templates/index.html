@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Multi-Image OCR</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            background-size: 400% 400%;
+            animation: gradientShift 10s ease infinite;
+            color: #fff;
+        }
+
+        @keyframes gradientShift {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+
+        form {
+            width: 380px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 26px;
+            color: #fff;
+            margin-bottom: 30px;
+        }
+
+        /* ??? Drag & Drop Upload Box */
+        .upload-box {
+            position: relative;
+            border: 2px dashed rgba(255,255,255,0.3);
+            border-radius: 15px;
+            padding: 40px 20px;
+            cursor: pointer;
+            transition: 0.4s ease;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .upload-box:hover {
+            border-color: #00c6ff;
+            background: rgba(255,255,255,0.1);
+            box-shadow: 0 0 20px rgba(0,198,255,0.4);
+        }
+
+        .upload-box input[type="file"] {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+        }
+
+        .upload-box i {
+            font-size: 50px;
+            color: #00c6ff;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .upload-text {
+            font-size: 15px;
+            color: #ccc;
+        }
+
+        /* ?? Preview List */
+        #fileList {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #00eaff;
+            max-height: 80px;
+            overflow-y: auto;
+            text-align: left;
+        }
+
+        /* ?? Input Box */
+        .inputBox {
+            margin-top: 25px;
+            position: relative;
+        }
+
+        .inputBox input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background: rgba(255,255,255,0.15);
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .inputBox input::placeholder {
+            color: #ccc;
+        }
+
+        /* ?? Submit */
+        input[type="submit"] {
+            margin-top: 25px;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #00c6ff, #007bff);
+            color: #fff;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+            box-shadow: 0 0 15px rgba(0,198,255,0.4);
+        }
+
+        input[type="submit"]:hover {
+            background: linear-gradient(90deg, #007bff, #00c6ff);
+            box-shadow: 0 0 25px rgba(0,198,255,0.6);
+            transform: translateY(-2px);
+        }
+
+        /* Scrollbar style for file list */
+        #fileList::-webkit-scrollbar {
+            width: 6px;
+        }
+        #fileList::-webkit-scrollbar-thumb {
+            background: rgba(0,198,255,0.4);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <form method="post" enctype="multipart/form-data">
+        <h2>Upload Multiple Images for OCR</h2>
+
+        <div class="upload-box" id="dropArea">
+            <i>??</i>
+            <span class="upload-text">Drag & Drop images here<br>or click to select</span>
+            <input type="file" name="images" id="imageInput" multiple required>
+        </div>
+
+        <div id="fileList"></div>
+
+        <div class="inputBox">
+            <input type="text" name="wordname" placeholder="Enter Word file name" required>
+        </div>
+
+        <input type="submit" value="Extract Text & Download Word">
+       <a href="https://drive.google.com/file/d/1qAxKRoKDPVC7d3IdkbC630XienR3_s5w/view?usp=sharing">Download NOW!!</a>
+    </form>
+
+    <script>
+        // ?? JS for File Preview & Drag Effect
+        const input = document.getElementById('imageInput');
+        const fileList = document.getElementById('fileList');
+        const dropArea = document.getElementById('dropArea');
+
+        input.addEventListener('change', updateFileList);
+
+        dropArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropArea.style.borderColor = '#00eaff';
+            dropArea.style.background = 'rgba(255,255,255,0.1)';
+        });
+
+        dropArea.addEventListener('dragleave', () => {
+            dropArea.style.borderColor = 'rgba(255,255,255,0.3)';
+            dropArea.style.background = 'rgba(255,255,255,0.05)';
+        });
+
+        dropArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            input.files = e.dataTransfer.files;
+            updateFileList();
+        });
+
+        function updateFileList() {
+            fileList.innerHTML = '';
+            for (let file of input.files) {
+                const li = document.createElement('div');
+                li.textContent = '?? ' + file.name;
+                fileList.appendChild(li);
+            }
+        }
+    </script>
+</body>
+</html>
